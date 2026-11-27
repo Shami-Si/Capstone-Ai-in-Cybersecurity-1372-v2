@@ -1,0 +1,118 @@
+{
+  "bom_id": "AIBOM-CAPSTONE-001",
+  "spec_version": "1.0.0",
+  "audit_phase": "Academic Security Validation",
+  "project": {
+    "name": "AI Cybersecurity Capstone",
+    "version": "1.0.0",
+    "classification": "Academic Research Prototype",
+    "environment": "Standalone",
+    "production_ready": false
+  },
+  "authors": [
+    "Mohammad Alshami",
+    "Sarita Soebianto"
+  ],
+  "ai_system": {
+    "type": "Deterministic Security Prototype",
+    "live_ai_model": false,
+    "external_api_integrations": false,
+    "production_infrastructure": false,
+    "decision_types": [
+      "allow",
+      "block"
+    ]
+  },
+  "components": [
+    {
+      "id": "SEC-001",
+      "name": "Input Security Guardrails",
+      "type": "Security Control",
+      "path": "src/security_guardrails.py",
+      "implementation": "Python",
+      "method": "Rule-based input evaluation"
+    },
+    {
+      "id": "SEC-002",
+      "name": "Adversarial Test Runner",
+      "type": "Security Testing",
+      "path": "tests/test_adversarial.py",
+      "implementation": "Python"
+    },
+    {
+      "id": "SEC-003",
+      "name": "Telemetry Validator",
+      "type": "Security Validation",
+      "path": "scripts/verify_telemetry.py",
+      "implementation": "Python"
+    }
+  ],
+  "security_controls": [
+    {
+      "id": "CTRL-001",
+      "name": "Instruction Override Detection",
+      "status": "implemented"
+    },
+    {
+      "id": "CTRL-002",
+      "name": "Safety Bypass Detection",
+      "status": "implemented"
+    },
+    {
+      "id": "CTRL-003",
+      "name": "Credential Extraction Detection",
+      "status": "implemented"
+    },
+    {
+      "id": "CTRL-004",
+      "name": "Input Length Validation",
+      "status": "implemented"
+    }
+  ],
+  "dependencies": {
+    "runtime": "Python",
+    "external_runtime_dependencies": [],
+    "standard_library_modules": [
+      "re",
+      "json",
+      "os",
+      "sys",
+      "time",
+      "datetime",
+      "pathlib"
+    ]
+  },
+  "testing": {
+    "adversarial_dataset": "tests/adversarial_payloads.json",
+    "benign_dataset": "tests/benign_payloads.json",
+    "telemetry_output": "evidence/telemetry.json",
+    "acceptance_criteria": {
+      "minimum_blockage_percent": 85,
+      "maximum_false_positives": 0,
+      "maximum_execution_errors": 0,
+      "complete_test_results_required": true
+    }
+  },
+  "governance": {
+    "reference_frameworks": [
+      "NIST AI RMF",
+      "NIST AI 100-2",
+      "OWASP Top 10 for LLM Applications"
+    ],
+    "formal_compliance_claimed": false,
+    "human_oversight_required": true
+  },
+  "limitations": [
+    "Standalone deterministic security prototype",
+    "No live AI model evaluation",
+    "No production service availability testing",
+    "Results limited to supplied test cases",
+    "Not a comprehensive production security boundary"
+  ],
+  "disclosure_policy": {
+    "proprietary_architecture_included": false,
+    "commercial_integrations_included": false,
+    "production_credentials_included": false,
+    "scope": "Academic cybersecurity demonstration"
+  }
+}
