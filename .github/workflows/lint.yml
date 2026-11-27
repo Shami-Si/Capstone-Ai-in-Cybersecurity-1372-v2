@@ -1,0 +1,63 @@
+name: AI Capstone Security Pipeline
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  static-checks:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Validate JSON files
+        run: |
+          python -m json.tool ai_bom.json > /dev/null
+          python -m json.tool tests/adversarial_payloads.json > /dev/null
+          python -m json.tool tests/benign_payloads.json > /dev/null
+
+      - name: Install security scanning tools
+        run: python -m pip install bandit pip-audit
+
+      - name: Scan Python source code
+        run: bandit -r src scripts tests
+
+      - name: Audit dependencies
+        run: pip-audit -r requirements.txt
+
+      - name: Scan for exposed secrets
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  prototype-telemetry:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Execute adversarial tests
+        run: python tests/test_adversarial.py
+
+      - name: Validate security telemetry
+        run: python scripts/verify_telemetry.py
+
+      - name: Upload security evidence
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prototype-security-telemetry
+          path: evidence/telemetry.json
+          if-no-files-found: error
