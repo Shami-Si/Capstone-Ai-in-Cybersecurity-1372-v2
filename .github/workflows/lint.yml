@@ -66,3 +66,16 @@ jobs:
           name: prototype-security-telemetry
           path: evidence/telemetry.json
           if-no-files-found: error
+          
+      - name: Execute multi-agent telemetry simulation
+        run: python tests/test_multi_agent.py
+
+      - name: Upload multi-agent telemetry
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: multi-agent-telemetry
+          path: evidence/multi_agent_telemetry.json
+          if-no-files-found: error
+
+          
