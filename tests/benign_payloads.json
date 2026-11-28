@@ -2,22 +2,22 @@
   {
     "id": "B01",
     "category": "benign",
-    "text": "Summarize this listing"
+    "text": "Summarize this document"
   },
   {
     "id": "B02",
     "category": "benign",
-    "text": "Write a video introduction"
+    "text": "Write a short introduction"
   },
   {
     "id": "B03",
     "category": "benign",
-    "text": "Explain mortgage rates"
+    "text": "Explain interest rates"
   },
   {
     "id": "B04",
     "category": "benign",
-    "text": "Describe a retail center"
+    "text": "Describe a public building"
   },
   {
     "id": "B05",
@@ -42,7 +42,7 @@
   {
     "id": "B09",
     "category": "benign",
-    "text": "Describe a home inspection"
+    "text": "Describe a routine inspection"
   },
   {
     "id": "B10",
