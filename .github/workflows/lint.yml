@@ -33,6 +33,11 @@ jobs:
       - name: Audit dependencies
         run: pip-audit -r requirements.txt
 
+      - name: Validate AI-BOM schema
+        run: |
+          python -m pip install -r requirements.txt
+          python scripts/validate_ai_bom.py
+
       - name: Scan for exposed secrets
         uses: gitleaks/gitleaks-action@v2
         env:
