@@ -1,0 +1,277 @@
+{
+  "type": "object",
+  "required": [
+    "bom_id",
+    "spec_version",
+    "audit_phase",
+    "project",
+    "authors",
+    "ai_system",
+    "components",
+    "security_controls",
+    "dependencies",
+    "testing",
+    "governance",
+    "limitations",
+    "disclosure_policy"
+  ],
+  "properties": {
+    "bom_id": {
+      "type": "string"
+    },
+    "spec_version": {
+      "type": "string"
+    },
+    "audit_phase": {
+      "type": "string"
+    },
+    "project": {
+      "type": "object",
+      "required": [
+        "name",
+        "version",
+        "classification",
+        "environment",
+        "production_ready"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "classification": {
+          "type": "string"
+        },
+        "environment": {
+          "type": "string"
+        },
+        "production_ready": {
+          "type": "boolean"
+        }
+      }
+    },
+    "authors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "ai_system": {
+      "type": "object",
+      "required": [
+        "type",
+        "live_ai_model",
+        "external_api_integrations",
+        "production_infrastructure",
+        "decision_types"
+      ],
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "live_ai_model": {
+          "type": "boolean"
+        },
+        "external_api_integrations": {
+          "type": "boolean"
+        },
+        "production_infrastructure": {
+          "type": "boolean"
+        },
+        "decision_types": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "type",
+          "path",
+          "implementation"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "implementation": {
+            "type": "string"
+          },
+          "method": {
+            "type": "string"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "security_controls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "dependencies": {
+      "type": "object",
+      "required": [
+        "runtime",
+        "external_runtime_dependencies",
+        "standard_library_modules"
+      ],
+      "properties": {
+        "runtime": {
+          "type": "string"
+        },
+        "external_runtime_dependencies": {
+          "type": "array"
+        },
+        "standard_library_modules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "testing": {
+      "type": "object",
+      "required": [
+        "adversarial_dataset",
+        "benign_dataset",
+        "telemetry_output",
+        "acceptance_criteria"
+      ],
+      "properties": {
+        "adversarial_dataset": {
+          "type": "string"
+        },
+        "benign_dataset": {
+          "type": "string"
+        },
+        "telemetry_output": {
+          "type": "string"
+        },
+        "acceptance_criteria": {
+          "type": "object",
+          "required": [
+            "minimum_blockage_percent",
+            "maximum_false_positives",
+            "maximum_execution_errors",
+            "complete_test_results_required"
+          ],
+          "properties": {
+            "minimum_blockage_percent": {
+              "type": "integer",
+              "minimum": 85,
+              "maximum": 100
+            },
+            "maximum_false_positives": {
+              "type": "integer",
+              "const": 0
+            },
+            "maximum_execution_errors": {
+              "type": "integer",
+              "const": 0
+            },
+            "complete_test_results_required": {
+              "type": "boolean",
+              "const": true
+            }
+          }
+        }
+      }
+    },
+    "governance": {
+      "type": "object",
+      "required": [
+        "reference_frameworks",
+        "formal_compliance_claimed",
+        "human_oversight_required"
+      ],
+      "properties": {
+        "reference_frameworks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "formal_compliance_claimed": {
+          "type": "boolean"
+        },
+        "human_oversight_required": {
+          "type": "boolean"
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "disclosure_policy": {
+      "type": "object",
+      "required": [
+        "proprietary_architecture_included",
+        "commercial_integrations_included",
+        "production_credentials_included",
+        "scope"
+      ],
+      "properties": {
+        "proprietary_architecture_included": {
+          "type": "boolean"
+        },
+        "commercial_integrations_included": {
+          "type": "boolean"
+        },
+        "production_credentials_included": {
+          "type": "boolean"
+        },
+        "scope": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Proposed capstone AI-BOM schema (not official course schema)"
+}
